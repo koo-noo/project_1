@@ -33,8 +33,7 @@ def run_bandit(code_text: str) -> list:
             capture_output=True,
             text=True
         )
-        # Bandit возвращает код 1, если нашел ошибки в коде — это нормально,
-        # поэтому просто парсим его вывод из stdout
+       
         if result.stdout:
             data = json.loads(result.stdout)
             return data.get("results", [])
